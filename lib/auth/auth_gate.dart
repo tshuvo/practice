@@ -10,10 +10,10 @@ class AuthGate extends StatelessWidget {
     return Scaffold(
       body: StreamBuilder(
           stream: FirebaseAuth.instance.authStateChanges(),
-          builder: (context, snapshot){
-            if(snapshot.hasData){
-              return  HomePage();
-            }else{
+          builder: (context, snapshot) {
+            if (snapshot.hasData) {
+              return HomePage();
+            } else {
               return const LoginOrRegister();
             }
           }

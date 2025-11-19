@@ -36,6 +36,7 @@ class ChatPage extends StatelessWidget {
   }
   
   Widget _buildMessageList(){
+    // _authService.getCurrentUser().uid;
     String senderId = _authService.getCurrentUser().uid;
     return StreamBuilder(
         stream: _chatService.getMessage(receiverId, senderId), 

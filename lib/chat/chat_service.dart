@@ -10,19 +10,6 @@ class ChatService {
 
   // get user stream
 
-  /*
-    List<Map<String, dynamic>> =
-
-    {
-      'email': test@gmail.com,
-      'id': ....
-    },
-    {
-      'email': test@gmail.com,
-      'id': ....
-    }
-
-   */
   Stream<List<Map<String, dynamic>>> getUsersStream() {
     return _firestore.collection("Users").snapshots().map((snapshot) {
       return snapshot.docs.map((doc) {
@@ -70,7 +57,7 @@ class ChatService {
     ids.sort();
     String chatRoomID = ids.join('_');
 
-    //add a new message to database
+    //get message from database
     return _firestore
         .collection("chat_rooms")
         .doc(chatRoomID)
